@@ -542,7 +542,7 @@ ul.check li::before {
     color: var(--brass);
 }
 
-/* ---------- 12. Контакти та джерела ---------- */
+/* ---------- 12. Контакти ---------- */
 .contact-list {
     list-style: none;
     padding: 0;
@@ -573,16 +573,6 @@ ul.check li::before {
     font-size: 15px;
 }
 
-.sources {
-    font-size: 15px;
-    color: var(--muted);
-    padding-left: 20px;
-    margin: 0;
-}
-
-.sources li {
-    margin-bottom: 7px;
-}
 
 /* ---------- 13. Підвал ---------- */
 .site-footer {
