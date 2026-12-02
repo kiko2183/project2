@@ -1,22 +1,22 @@
 /* =========================================================
-   Подорож Саксонією — спільні стилі для всіх сторінок сайту
-   Автор: семестровий проєкт із вебдизайну
+   Подорож Львовом — спільні стилі для всіх сторінок сайту
+   Семестровий проєкт із вебдизайну
    ========================================================= */
 
 /* ---------- 1. Змінні та базові налаштування ---------- */
 :root {
-    --ink: #0e151d;
-    --panel: rgba(18, 27, 37, 0.82);
-    --panel-solid: #141d27;
-    --line: rgba(236, 228, 215, 0.14);
-    --text: #ece4d7;
-    --muted: #a7b3c0;
-    --accent: #e9a84a;
-    --accent-soft: rgba(233, 168, 74, 0.16);
-    --green: #9fb9a6;
+    --paper: #f7f2e9;
+    --card: #fffdf8;
+    --ink: #2b231d;
+    --muted: #6e6053;
+    --brass: #a9742a;
+    --brass-dark: #8a5d1f;
+    --brass-soft: rgba(169, 116, 42, 0.12);
+    --green: #5c7055;
+    --line: rgba(43, 35, 29, 0.13);
 
-    --radius: 14px;
-    --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    --radius: 12px;
+    --shadow: 0 14px 34px rgba(60, 44, 26, 0.16);
     --speed: 0.3s;
     --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -34,9 +34,9 @@ body {
     min-height: 100vh;
     font-family: "Inter", "Segoe UI", Arial, sans-serif;
     font-size: 17px;
-    line-height: 1.65;
-    color: var(--text);
-    background-color: var(--ink);
+    line-height: 1.68;
+    color: var(--ink);
+    background-color: var(--paper);
     display: flex;
     flex-direction: column;
 }
@@ -48,20 +48,20 @@ body::before {
     inset: -4%;
     z-index: -2;
     background: url("../images/background.jpg") center / cover no-repeat;
-    filter: blur(9px) saturate(0.85);
+    filter: blur(10px);
     transform: scale(1.08);
 }
 
-/* Затемнення поверх фону — щоб текст завжди лишався читабельним */
+/* Світле напівпрозоре полотно поверх фону — щоб текст лишався читабельним */
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     background: linear-gradient(180deg,
-            rgba(14, 21, 29, 0.55) 0%,
-            rgba(14, 21, 29, 0.74) 45%,
-            rgba(14, 21, 29, 0.88) 100%);
+            rgba(247, 242, 233, 0.82) 0%,
+            rgba(247, 242, 233, 0.9) 50%,
+            rgba(247, 242, 233, 0.95) 100%);
 }
 
 /* ---------- 3. Контейнер: не ширше 900 px, по центру ---------- */
@@ -78,19 +78,18 @@ body::after {
 h1,
 h2,
 h3 {
-    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.17;
     margin: 0 0 14px;
-    letter-spacing: -0.01em;
 }
 
 h1 {
-    font-size: 42px;
+    font-size: 44px;
 }
 
 h2 {
-    font-size: 30px;
+    font-size: 31px;
     margin-top: 6px;
 }
 
@@ -103,18 +102,18 @@ p {
 }
 
 a {
-    color: var(--accent);
+    color: var(--brass-dark);
     text-decoration: none;
     transition: color var(--speed) var(--ease);
 }
 
 a:hover {
-    color: #ffd08a;
+    color: var(--brass);
 }
 
 .lead {
     font-size: 19px;
-    color: #dcd3c5;
+    color: #4a3f36;
 }
 
 .muted {
@@ -125,10 +124,17 @@ a:hover {
 .eyebrow {
     display: inline-block;
     font-size: 13px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.17em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--brass);
     margin-bottom: 10px;
+}
+
+code {
+    background: var(--brass-soft);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 15px;
 }
 
 /* ---------- 5. Шапка і навігація ---------- */
@@ -136,7 +142,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(12, 18, 25, 0.88);
+    background: rgba(247, 242, 233, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
 }
@@ -154,9 +160,9 @@ a:hover {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--text);
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 19px;
+    color: var(--ink);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 20px;
     font-weight: 600;
     transition: opacity var(--speed) var(--ease);
 }
@@ -168,8 +174,8 @@ a:hover {
 }
 
 .logo:hover {
-    opacity: 0.8;
-    color: var(--text);
+    opacity: 0.72;
+    color: var(--ink);
 }
 
 .nav {
@@ -198,13 +204,13 @@ a:hover {
     bottom: 0;
     width: 0;
     height: 2px;
-    background: var(--accent);
+    background: var(--brass);
     border-radius: 2px;
     transition: width var(--speed) var(--ease);
 }
 
 .nav a:hover {
-    color: var(--text);
+    color: var(--ink);
     transform: translateY(-2px);
 }
 
@@ -213,7 +219,7 @@ a:hover {
 }
 
 .nav a.active {
-    color: var(--text);
+    color: var(--ink);
 }
 
 .nav a.active::after {
@@ -237,28 +243,28 @@ a:hover {
 }
 
 .btn-primary {
-    background: var(--accent);
-    color: #1b1206;
+    background: var(--brass);
+    color: #fff8ec;
 }
 
 .btn-primary:hover {
-    background: #ffc273;
-    color: #1b1206;
+    background: var(--brass-dark);
+    color: #fff8ec;
     transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(233, 168, 74, 0.28);
+    box-shadow: 0 12px 24px rgba(169, 116, 42, 0.32);
 }
 
 .btn-ghost {
     border-color: var(--line);
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    border-color: var(--brass);
+    color: var(--brass-dark);
+    background: var(--brass-soft);
     transform: translateY(-3px);
-    background: var(--accent-soft);
 }
 
 .btn-row {
@@ -298,18 +304,20 @@ main {
     position: absolute;
     inset: auto 0 0 0;
     padding: 28px;
-    background: linear-gradient(180deg, rgba(10, 16, 22, 0) 0%, rgba(10, 16, 22, 0.88) 62%);
+    color: #fdf8ee;
+    background: linear-gradient(180deg, rgba(30, 22, 14, 0) 0%, rgba(30, 22, 14, 0.86) 60%);
 }
 
 .hero-text h1 {
     margin-bottom: 8px;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+    color: #fdf8ee;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 .hero-text p {
     margin: 0;
-    color: #e3dacd;
     max-width: 640px;
+    color: #f0e6d6;
 }
 
 /* ---------- 8. Секції та картки ---------- */
@@ -318,10 +326,11 @@ section {
 }
 
 .panel {
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 26px;
+    box-shadow: 0 4px 16px rgba(60, 44, 26, 0.06);
 }
 
 .grid {
@@ -338,21 +347,20 @@ section {
 }
 
 .card {
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 22px;
+    box-shadow: 0 4px 16px rgba(60, 44, 26, 0.06);
     transition: transform var(--speed) var(--ease),
         border-color var(--speed) var(--ease),
-        box-shadow var(--speed) var(--ease),
-        background-color var(--speed) var(--ease);
+        box-shadow var(--speed) var(--ease);
 }
 
 .card:hover {
     transform: translateY(-6px);
-    border-color: rgba(233, 168, 74, 0.45);
+    border-color: rgba(169, 116, 42, 0.5);
     box-shadow: var(--shadow);
-    background: rgba(24, 34, 45, 0.9);
 }
 
 .card h3 {
@@ -364,9 +372,9 @@ section {
 }
 
 .card .num {
-    font-family: "Fraunces", Georgia, serif;
-    font-size: 26px;
-    color: var(--accent);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+    color: var(--brass);
     display: block;
     margin-bottom: 6px;
 }
@@ -375,12 +383,12 @@ section {
 .place {
     display: grid;
     grid-template-columns: 300px 1fr;
-    gap: 0;
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
     margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(60, 44, 26, 0.06);
     transition: transform var(--speed) var(--ease),
         border-color var(--speed) var(--ease),
         box-shadow var(--speed) var(--ease);
@@ -388,7 +396,7 @@ section {
 
 .place:hover {
     transform: translateY(-5px);
-    border-color: rgba(159, 185, 166, 0.45);
+    border-color: rgba(169, 116, 42, 0.5);
     box-shadow: var(--shadow);
 }
 
@@ -419,16 +427,16 @@ section {
     font-size: 13px;
     padding: 4px 11px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid rgba(233, 168, 74, 0.3);
+    background: var(--brass-soft);
+    color: var(--brass-dark);
+    border: 1px solid rgba(169, 116, 42, 0.28);
     margin-bottom: 10px;
     transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease);
 }
 
 .place:hover .tag {
-    background: rgba(233, 168, 74, 0.28);
-    color: #ffd08a;
+    background: rgba(169, 116, 42, 0.22);
+    color: var(--brass-dark);
 }
 
 /* ---------- 10. Галерея ---------- */
@@ -441,9 +449,10 @@ section {
 .gallery figure {
     position: relative;
     margin: 0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
     border: 1px solid var(--line);
+    background: var(--card);
     transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
 }
 
@@ -460,8 +469,8 @@ section {
     inset: auto 0 0 0;
     padding: 10px 12px;
     font-size: 14px;
-    color: #f2ece2;
-    background: linear-gradient(180deg, rgba(10, 16, 22, 0), rgba(10, 16, 22, 0.9));
+    color: #fdf8ee;
+    background: linear-gradient(180deg, rgba(30, 22, 14, 0), rgba(30, 22, 14, 0.88));
     opacity: 0;
     transform: translateY(8px);
     transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease);
@@ -474,7 +483,7 @@ section {
 
 .gallery figure:hover img {
     transform: scale(1.08);
-    filter: brightness(0.82);
+    filter: brightness(0.86);
 }
 
 .gallery figure:hover figcaption {
@@ -497,10 +506,10 @@ td {
 }
 
 th {
-    color: var(--accent);
+    color: var(--brass-dark);
     font-weight: 600;
-    font-size: 14px;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
 }
 
@@ -509,7 +518,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background: rgba(255, 255, 255, 0.045);
+    background: var(--brass-soft);
 }
 
 ul.check {
@@ -520,20 +529,20 @@ ul.check {
 
 ul.check li {
     position: relative;
-    padding-left: 28px;
+    padding-left: 26px;
     margin-bottom: 11px;
 }
 
 ul.check li::before {
-    content: "▲";
+    content: "◆";
     position: absolute;
     left: 0;
     top: 1px;
     font-size: 12px;
-    color: var(--green);
+    color: var(--brass);
 }
 
-/* ---------- 12. Контакти ---------- */
+/* ---------- 12. Контакти та джерела ---------- */
 .contact-list {
     list-style: none;
     padding: 0;
@@ -551,7 +560,7 @@ ul.check li::before {
 }
 
 .contact-list li:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--brass-soft);
     padding-left: 18px;
 }
 
@@ -564,11 +573,22 @@ ul.check li::before {
     font-size: 15px;
 }
 
+.sources {
+    font-size: 15px;
+    color: var(--muted);
+    padding-left: 20px;
+    margin: 0;
+}
+
+.sources li {
+    margin-bottom: 7px;
+}
+
 /* ---------- 13. Підвал ---------- */
 .site-footer {
     flex-shrink: 0;
     border-top: 1px solid var(--line);
-    background: rgba(10, 16, 22, 0.88);
+    background: rgba(243, 236, 224, 0.92);
     padding: 26px 0;
     font-size: 15px;
     color: var(--muted);
@@ -589,7 +609,7 @@ ul.check li::before {
 }
 
 .footer-inner a:hover {
-    color: var(--accent);
+    color: var(--brass);
     transform: translateX(3px);
 }
 
@@ -600,8 +620,9 @@ ul.check li::before {
     padding: 10px 20px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    color: var(--text);
+    color: var(--ink);
     font-size: 15px;
+    background: rgba(255, 255, 255, 0.6);
     transition: border-color var(--speed) var(--ease),
         color var(--speed) var(--ease),
         background-color var(--speed) var(--ease),
@@ -611,19 +632,12 @@ ul.check li::before {
 .home-link:hover {
     border-color: var(--green);
     color: var(--green);
-    background: rgba(159, 185, 166, 0.12);
+    background: rgba(92, 112, 85, 0.1);
     transform: translateX(-4px);
 }
 
 .page-head {
     margin-top: 40px;
-}
-
-.divider {
-    height: 1px;
-    background: var(--line);
-    border: none;
-    margin: 40px 0 0;
 }
 
 /* ---------- 15. Невелике підстроювання під вужчі екрани ---------- */
